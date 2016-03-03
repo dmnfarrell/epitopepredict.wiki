@@ -22,3 +22,5 @@ base.iedbmhc1path = '/local/iedbmhc1'
 base.iedbmhc2path = '/local/iedbmhc2'
 base.iedbbcellpath = '/local/iedbbcell/'
 ```
+
+You might also need to install gawk: `sudo apt-get install gawk`
