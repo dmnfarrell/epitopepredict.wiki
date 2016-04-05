@@ -1,6 +1,8 @@
-Clone the git repository into your Python path. Not yet available on pypi. Then install the python dependencies:
+Install on pip using:
 
-`pip install pandas biopython`
+`pip install epitopepredict`
+
+Dependencies pandas and biopython should be installed automatically.
 
 ###netMHCIIpan
 
