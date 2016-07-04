@@ -1,6 +1,6 @@
 ### Background
 
-Blasting online sequence databases is a way to retrieve orthologs for a protein of interest. These results can be parsed further. However using the remote blast service can be slow. Using a local version is much faster. The example here is for refseq.
+Blasting online sequence databases is a way to retrieve orthologs for a protein of interest. These results can be parsed further. However using the remote blast service can be slow. Using a local version is much faster. The example here is for creating a refseq protein db for bacterial genomes.
 
 ### Fetching the fasta files
 
@@ -13,11 +13,11 @@ Download the /refseq/bacteria/assembly_summary.txt file
 
 ```awk -F "\t" '$12=="Complete Genome" && $11=="latest"{print $20}' assembly_summary.txt > ftpdirpaths```
 
-* Append the filename of interest, in this case "*_genomic.gbff.gz" to the FTP directory names. One way to do this would be using the following awk command:
+* Append the filename of interest, in this case "*_protein.faa.gz" to the FTP directory names. One way to do this would be using the following awk command:
 
-```awk 'BEGIN{FS=OFS="/";filesuffix="genomic.gbff.gz"}{ftpdir=$0;asm=$6;file=asm"_"filesuffix;print ftpdir,file}' ftpdirpaths > ftpfilepaths```
+```awk 'BEGIN{FS=OFS="/";filesuffix="protein.faa.gz"}{ftpdir=$0;asm=$6;file=asm"_"filesuffix;print ftpdir,file}' ftpdirpaths > ftpfilepaths```
 
-Use curl or wget to download the data file for each FTP path in the list, e.g:
+* Use curl or wget to download the data file for each FTP path in the list, e.g:
 
 ```wget -i ftpfilepaths```
 
@@ -26,7 +26,7 @@ Use curl or wget to download the data file for each FTP path in the list, e.g:
 gunzip *.gz
 cat *.faa > bac_refseq.fa
 ```
-Make the database:
+Make the local blast database:
 
 ```makeblastdb -in bac_refseq.fa -out bacterial_refseq -dbtype prot```
 
