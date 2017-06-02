@@ -3,7 +3,7 @@ Human or animal MHC allele names have a unique number corresponding to up to fou
 For epitopemap, you can see in the job submission form that we only use the four digit names e.g. HLA-A*68:02. The binding prediction algorithms are not designed to distinguish on a finer level. The four digit names are usually enough for most purposes.
 
 
-###Examples:
+### Examples
 
 MHC-I allele (using the IEDB tools):
 
@@ -13,7 +13,7 @@ For MHC-II alleles we use the following format (without the colon separator):
 
 `HLA-DRB1*0101`
 
-###References:
+### References
 
 * http://hla.alleles.org/nomenclature
 * https://www.ebi.ac.uk/ipd/mhc/
