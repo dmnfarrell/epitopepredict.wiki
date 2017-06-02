@@ -4,14 +4,14 @@ Install on pip using:
 
 Dependencies pandas and biopython should be installed automatically.
 
-###netMHCIIpan
+### netMHCIIpan
 
 To use netMHCIIpan you must download the program separately as it requires an academic license (free). 
 (Download here: http://www.cbs.dtu.dk/cgi-bin/nph-sw_request?netMHCIIpan). You then need in install and add the path of the executable to your PATH. If you get the following error: bash: /local/bin/netMHCIIpan: /bin/tcsh: bad interpreter:, it means you are missing tcsh and should install it with your package manager.
 
 In Ubuntu: `sudo apt-get install tcsh`
 
-###IEDB tools
+### IEDB tools
 
 You can download this software for MHC-I or MHC-II prediction here: http://tools.iedb.org/mhcii/
 
