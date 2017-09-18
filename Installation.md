@@ -1,8 +1,14 @@
+This software has been tested on Linux. Therefore it should work on Mac OSX also. A windows installer should be available soon.
+
 Install on pip using:
 
 `pip install epitopepredict`
 
 Dependencies pandas and biopython should be installed automatically.
+
+You can install as a snap which will usually be the latest version. Snaps are supported on many linux distros. Install snapd with your package manager and then:
+
+`sudo snap install epitopepredict`
 
 ### netMHCIIpan
 
