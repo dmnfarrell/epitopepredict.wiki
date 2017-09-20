@@ -25,7 +25,7 @@ Place the required software in a folder on your hard drive. This should then be 
 
 eg:
 ```
-from mhcpredict import base
+from epitopepredict import base
 base.iedbmhc1path = '/local/iedbmhc1'
 base.iedbmhc2path = '/local/iedbmhc2'
 base.iedbbcellpath = '/local/iedbbcell/'
