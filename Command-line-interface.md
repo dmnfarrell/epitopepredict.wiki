@@ -28,8 +28,7 @@ n = 2
 cutoff_method = default
 cutoff = 4
 sequences = zaire-ebolavirus.gb
-path = 
-prefix = results
+path = results
 overwrite = yes
 verbose = no
 names = 
@@ -49,8 +48,7 @@ Settings explained:
 |cutoff_method | default | cutoff method default |
 |cutoff | 0.97 | percentil cutoff for counting promiscuous binders |
 |sequences | zaire-ebolavirus.gb | set of protein sequences in genbank or fasta format |
-|path |  | folder to save results to, can be empty for current folder |
-|prefix | results | prefix for results folders |
+|path | results | folder to save results to, can be empty for current folder |
 |overwrite | no | overwrite the previous results |
 |names | Rv0011c,Rv0019c | protein/sequence/locus tag names to predict in your file, optional |
 |plots | yes | make plots of protein binders |
@@ -85,7 +83,6 @@ cutoff_method = default
 cutoff = 0.97
 sequences = zaire-ebolavirus.gb
 path = results
-prefix = _
 names = 
 plots = yes
 genome_analysis = no
