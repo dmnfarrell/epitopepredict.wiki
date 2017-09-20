@@ -21,14 +21,17 @@ The advantage of configuration files is in avoiding long commands that have to b
 ```
 [base]
 predictors = tepitope,iedbmhc1
-mhc2alleles = HLA-DRB1*0101,HLA-DRB1*0103,HLA-DRB1*0401,HLA-DRB1*0404
-mhc1alleles = HLA-A*01:01,HLA-A*03:01
+mhc2_alleles = HLA-DRB1*0101,HLA-DRB1*0103,HLA-DRB1*0401,HLA-DRB1*0404
+mhc1_alleles = HLA-A*01:01,HLA-A*03:01
+preset_alleles =
 n = 2
 cutoff_method = default
-cutoff = 0.97
+cutoff = 4
 sequences = zaire-ebolavirus.gb
-path = results
-prefix = _
+path = 
+prefix = results
+overwrite = yes
+verbose = no
 names = 
 plots = no
 genome_analysis = no
@@ -38,19 +41,34 @@ Settings explained:
 
 | name   | example value   | meaning  |
 |--------|-----------------|----------|
-|predictors | tepitope,iedbmhc1 |
+|predictors | tepitope | name of predictor can be: tepitope, iedbmhc1, iedbmhc2, netmhciipan, mhcflurry|
 |mhc2_alleles | HLA-DRB1\*0101,HLA-DRB1\*0103,HLA-DRB1\*0401 | list of MHC-I alleles |
 |mhc1_alleles | HLA-A\*01:01,HLA-A\*03:01 | list of MHC-I alleles |
-|preset_alleles | common_human_mhc2 | preset list of alleles |
+|preset_alleles | common_human_mhc2 | preset list of alleles (see below) |
 |n | 3 | minimum number of alleles for promiscuous binders |
 |cutoff_method | default | cutoff method default |
 |cutoff | 0.97 | percentil cutoff for counting promiscuous binders |
 |sequences | zaire-ebolavirus.gb | set of protein sequences in genbank or fasta format |
-|path | . | folder to save results to, can be empty for current folder |
+|path |  | folder to save results to, can be empty for current folder |
 |prefix | results | prefix for results folders |
+|overwrite | no | overwrite the previous results |
 |names | Rv0011c,Rv0019c | protein/sequence/locus tag names to predict in your file, optional |
 |plots | yes | make plots of protein binders |
 |genome_analysis | no | global analysis for all proteins |
+
+### Preset allele lists
+
+For convenience these are lists of common alleles that you can use without having to type allele names into the config file. Use `epitopepredict -p` to see the available presets
+
+The current selection is:
+
+|name | description |
+|-----|-------------|
+|mhc1_supertypes | 6 MHC-I supertypes |
+|us_caucasion_mhc1 | 30 most common US caucasion MHC-I |
+|mhc2_supertypes | 7 MHC-II supertypes |
+|human_common_mhc2 | 14 most prevalent HLA-DR alleles worldwide |
+|bovine_like_mhc2 | 8 HLA-DR alleles chosen to approximate bovine response |
 
 ### Examples
 
