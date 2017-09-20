@@ -34,6 +34,9 @@ verbose = no
 names = 
 plots = no
 genome_analysis = no
+[paths]
+iedbmhc1_path = 
+iedbmhc2_path =
 ```
 
 Settings explained:
@@ -53,6 +56,7 @@ Settings explained:
 |names | Rv0011c,Rv0019c | protein/sequence/locus tag names to predict in your file, optional |
 |plots | yes | make plots of protein binders |
 |genome_analysis | no | global analysis for all proteins |
+|iedbmhc1_path | | folder where the IEDB tools are installed, not required unless you use them|
 
 ### Preset allele lists
 
