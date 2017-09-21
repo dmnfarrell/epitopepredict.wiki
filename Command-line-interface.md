@@ -24,10 +24,12 @@ predictors = tepitope,iedbmhc1
 mhc2_alleles = HLA-DRB1*0101,HLA-DRB1*0103,HLA-DRB1*0401,HLA-DRB1*0404
 mhc1_alleles = HLA-A*01:01,HLA-A*03:01
 preset_alleles =
+mhc1_length = 11
+mhc2_length = 15
 n = 2
 cutoff_method = default
 cutoff = 4
-sequences = zaire-ebolavirus.gb
+sequence_file = zaire-ebolavirus.gb
 path = results
 overwrite = yes
 verbose = no
@@ -44,13 +46,15 @@ Settings explained:
 | name   | example value   | meaning  |
 |--------|-----------------|----------|
 |predictors | tepitope | name of predictor can be: tepitope, iedbmhc1, iedbmhc2, netmhciipan, mhcflurry|
-|mhc2_alleles | HLA-DRB1\*0101,HLA-DRB1\*0103,HLA-DRB1\*0401 | list of MHC-I alleles |
 |mhc1_alleles | HLA-A\*01:01,HLA-A\*03:01 | list of MHC-I alleles |
+|mhc2_alleles | HLA-DRB1\*0101,HLA-DRB1\*0103,HLA-DRB1\*0401 | list of MHC-II alleles |
 |preset_alleles | common_human_mhc2 | preset list of alleles (see below) |
+|mhc1_length | 11 | length of n-mers for MHC-I prediction |
+|mhc2_length | 15 | length of n-mers for MHC-II prediction |
 |n | 3 | minimum number of alleles for promiscuous binders |
 |cutoff_method | default | cutoff method default |
-|cutoff | 0.97 | percentil cutoff for counting promiscuous binders |
-|sequences | zaire-ebolavirus.gb | set of protein sequences in genbank or fasta format |
+|cutoff | 0.97 | percentile cutoff for counting promiscuous binders |
+|sequence_file | zaire-ebolavirus.gb | set of protein sequences in genbank or fasta format |
 |path | results | folder to save results to, can be empty for current folder |
 |overwrite | no | overwrite the previous results |
 |names | Rv0011c,Rv0019c | protein/sequence/locus tag names to predict in your file, optional |
@@ -85,7 +89,7 @@ presetalleles = common_human_mhc2
 n = 2
 cutoff_method = default
 cutoff = 0.97
-sequences = zaire-ebolavirus.gb
+sequence_file = zaire-ebolavirus.gb
 path = results
 names = 
 plots = yes
