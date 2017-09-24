@@ -42,7 +42,8 @@ genome_analysis = no
 [iedbtools]
 iedbmhc1_path = 
 iedbmhc2_path = 
-iedb_prediction_method = IEDB_recommended
+iedb_mhc1_method = IEDB_recommended
+iedb_mhc2_method = IEDB_recommended
 ```
 
 Settings explained:
@@ -66,7 +67,8 @@ Settings explained:
 |genome_analysis | no | global analysis for all proteins |
 |iedbmhc1_path | | folder where the IEDB MHC-I tools are installed, not required unless used |
 |iedbmhc2_path | | folder where the IEDB MHC-II tools are installed, not required unless used |
-|iedb_prediction_method | IEDB_recommended | predictor to use within the IEDB tools (see below) | 
+|iedb_mhc1_method | IEDB_recommended | predictor to use within the IEDB MHC-I tools (see below) | 
+|iedb_mhc2_method | IEDB_recommended | predictor to use within the IEDB MHC-II tools (see below) | 
 
 ### Preset allele lists
 
