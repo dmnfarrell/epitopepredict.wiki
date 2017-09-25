@@ -88,6 +88,9 @@ The current selection is:
 
 ### IEDB tool methods
 
+The IEDB combines multiple prediction methods into its tools. Generally it's recommended to use their consensus methods but individual methods may be preferred. You can specify these using the iedb_mhc*_method options. Remember they do not all support all alleles. See [Installing IEDB MHC tools].
+
+#### MHC-I
 ```
 ann
 comblib_sidney2008
@@ -96,6 +99,16 @@ IEDB_recommended
 netmhcpan
 smm
 smmpmbec
+```
+#### MHC-II
+```
+comblib
+consensus3
+IEDB_recommended
+NetMHCIIpan
+nn_align
+smm_align
+sturniolo
 ```
 
 ### Examples
