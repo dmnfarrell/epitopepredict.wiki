@@ -9,9 +9,11 @@ MHC-I allele (using the IEDB tools):
 
 `HLA-A*68:02`
 
-For MHC-II alleles we use the following format (without the colon separator):
+For MHC-II alleles we use the following format:
 
-`HLA-DRB1*0101`
+`HLA-DRB1*01:01`
+
+Some methods will work if you leave out the colon separator but not all, so it's best to use the standard naming scheme.
 
 ### References
 
