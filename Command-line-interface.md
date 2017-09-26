@@ -7,6 +7,7 @@ You can also choose to do additional analysis of the results. Since it may take 
 * [Configuration](#configuration-file-settings)
 * [Presets](#preset-allele-lists)
 * [Examples](#examples)
+* [Analysis](#analysis)
 * [Outputs](#outputs)
 
 ### Usage
@@ -56,7 +57,7 @@ Settings explained:
 |mhc1_length | 11 | length of n-mers for MHC-I prediction |
 |mhc2_length | 15 | length of n-mers for MHC-II prediction |
 |n | 3 | minimum number of alleles for promiscuous binders |
-|cutoff_method | default | cutoff method default |
+|cutoff_method | score | cutoff method, score or rank used for getting binders |
 |cutoff | 4 | percentile cutoff for counting promiscuous binders, i.e. top 4 percent |
 |sequence_file | zaire-ebolavirus.gb | set of protein sequences in genbank or fasta format |
 |path | results | folder to save results to, can be empty for current folder |
@@ -72,7 +73,8 @@ Settings explained:
 
 ### Preset allele lists
 
-For convenience there are some lists of common alleles that you can use without having to type allele names into the config file. These have been taken from various sources and are only a rough guide. Use `epitopepredict -p` to see the available presets.
+For convenience there are some lists of common alleles that you can use without having to type allele names into the config file. These have been taken from various sources and are only a rough guide. Use `epitopepredict -p` to see the available presets. The format of allele names is discussed on the 
+[[MHC Allele Nomenclature]] page.
 
 The current selection is:
 
@@ -88,7 +90,7 @@ The current selection is:
 
 ### IEDB tool methods
 
-The IEDB combines multiple prediction methods into its tools. Generally it's recommended to use their consensus methods but individual methods may be preferred. You can specify these using the iedb_mhc*_method options. Remember they do not all support all alleles. See [Installing IEDB MHC tools].
+The IEDB combines multiple prediction methods into its tools. Generally it's recommended to use their consensus methods but individual methods may be preferred. You can specify these using the iedb_mhc*_method options. Remember they do not all support all alleles. See [[Installing IEDB MHC tools]].
 
 #### MHC-I
 ```
@@ -129,6 +131,12 @@ names =
 plots = yes
 genome_analysis = no
 ```
+
+### Analysis
+
+#### Defining 'promiscuous binders'
+
+The cutoff in the config file is an upper percentile value above which a peptide is defined as a binder. There is no hard and fast rule for this cutoff. By default a global cutoff will be defined for each allele in all proteins loaded. Alternatively you can specify `cutoff_method=rank` to use the ranking within each protein/sequence, ensuring you capture e.g. the top 5% in each protein. This would be useful for small numbers of sequence but for a lot of proteins might produce too many false positives. Promiscuous binders are those above the cutoffs in more than n alleles.
 
 ### Outputs
 
