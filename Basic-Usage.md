@@ -1,4 +1,4 @@
-General usage of this package is to provide quick access to binding prediction methods and perform analysis on the results
+General usage of this package is to provide quick access to binding prediction methods and perform analysis on the results. This page is for those using the Python API. For command line users see the [[Command line interface]] page.
 
 ### imports
 
@@ -28,11 +28,11 @@ df = sequtils.fasta2Dataframe(fastafile)
 #run a single sequence
 seq = ep.testsequence
 label = 'myprot' #optional label for your sequence
-PT.predict(sequence=seq, allele='HLA-DRB1*0101', length=11, name=label)
+PT.predict(sequence=seq, allele='HLA-DRB1*01:01', length=11, name=label)
 
 #run predictions for multiple proteins
 #for 2 alleles and save results to savepath
-alleles = ["HLA-DRB1*0101", "HLA-DRB1*0305"]
+alleles = ["HLA-DRB1*01:01", "HLA-DRB1*03:05"]
 PT.predictProteins(df,length=11,alleles=alleles,save=True,path=savepath)
 ```
 
