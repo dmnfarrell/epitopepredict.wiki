@@ -1,6 +1,6 @@
 Installing the package provides the command **epitopepredict** in your path. This is a command line interface to the library without the need for any Python coding. It provides pre-defined functionality with settings specified in a text configuration file. Using this you can make MHC predictions with your chosen alleles and predictors. If you are using the IEDB prediction tools they should be installed locally and you can specify the path in the [iedbtools] section. Otherwise ignore those settings. Note that if settings are left out generally defaults will be used so you can have a minimal file as in the examples.
 
-You can also choose to do additional analysis of the results. Since it may take some time to predict many sequences/many alleles the analysis can be run on existing predictions.
+You can also choose to do additional analysis of the results. Since it may take some time to predict many sequences/many alleles the analysis can be re-run using existing predictions that have been saved from a previous run. You can get significant speed ups by using more cpus which predicts sequences in parallel.
 
 #### Table of Contents  
 * [Usage](#usage)  
@@ -39,6 +39,7 @@ verbose = no
 names = 
 plots = no
 genome_analysis = no
+cpus = 1
 
 [iedbtools]
 iedbmhc1_path = 
@@ -66,6 +67,7 @@ Settings explained:
 |verbose | no | displays more information while running |
 |plots | yes | make plots of protein binders |
 |genome_analysis | no | global analysis for all proteins |
+|cpus | 1 | number of processors to use, use 0 for all available |
 |iedbmhc1_path | | folder where the IEDB MHC-I tools are installed, not required unless used |
 |iedbmhc2_path | | folder where the IEDB MHC-II tools are installed, not required unless used |
 |iedb_mhc1_method | IEDB_recommended | predictor to use within the IEDB MHC-I tools (see below) | 
@@ -117,12 +119,12 @@ sturniolo
 
 #### MHC-II binding predictions for preset alleles of proteins in a genbank file
 
-Using preset allele lists saves you the trouble of writing the alleles out. You can get the built-in presets by using -p at the command line. If you provide MHC-I alleles for a class II predictor like tepitope the program will give an error.
+Using preset allele lists saves you the trouble of writing the alleles out. You can get the built-in presets by using -p at the command line. If you provide MHC-I alleles for a class II predictor like tepitope the program will give an error. More cpus means speed improvements.
 
 ```
 [base]
 predictors = tepitope
-presetalleles = common_human_mhc2
+mhc1_alleles = human_common_mhc2
 n = 2
 cutoff = 5
 sequence_file = zaire-ebolavirus.gb
@@ -130,6 +132,7 @@ path = results
 names = 
 plots = yes
 genome_analysis = no
+cpus = 2
 ```
 
 ### Analysis
