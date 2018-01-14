@@ -18,6 +18,14 @@ Usage largely involves setting up the config file and having your input files pr
 epitopepredict -c <yourfilename>.conf -r
 ```
 
+You can also test the pipeline after installing by running:
+
+```
+epitopepredict -t
+```
+
+This will generate predictions using a set of sample HIV-1 sequences and save the results to a folder called hiv1_test which you can open in the web app to view (see below). This should work 'out of the box' as it only uses the built in prediction algorithm, tepitope.
+
 ### Configuration file settings
 
 The advantage of configuration files is in avoiding long commands that have to be remembered or are prone to mistakes. Also the config files can be kept to recall what setting we used or to copy them for another set of files. The current options available in the file are shown below.
