@@ -1,4 +1,6 @@
-General usage of this package is to provide quick access to binding prediction methods and perform analysis on the results. This page is for those using the Python API. For command line users see the [[Command line interface]] page.
+This page is for those using the Python API. For those wanting to use the  command line application see the [[Command line interface]] page.
+
+General usage of this package is to provide quick access to binding prediction methods and perform analysis on the results. There are multiple potential applications.
 
 ### imports
 
